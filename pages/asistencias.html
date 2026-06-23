@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Asistencias</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#eef2f7;
+}
+
+header{
+background:#1565c0;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.contenedor{
+width:95%;
+max-width:1400px;
+margin:20px auto;
+}
+
+select{
+width:100%;
+padding:12px;
+margin-bottom:20px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+.calendario{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+}
+
+.dia{
+background:white;
+padding:15px;
+border-radius:12px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.dia:hover{
+transform:scale(1.03);
+}
+
+.asistencia{
+background:#2ecc71;
+color:white;
+}
+
+.falta{
+background:#e74c3c;
+color:white;
+}
+
+.justificada{
+background:#f39c12;
+color:white;
+}
+
+.info{
+margin-top:20px;
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.btn{
+display:inline-block;
+margin-top:15px;
+padding:12px 20px;
+background:#1565c0;
+color:white;
+text-decoration:none;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Calendario de Asistencias</h1>
+
+</header>
+
+<div class="contenedor">
+
+<h2>Selecciona un Alumno</h2>
+
+<select id="alumno" onchange="cargarCalendario()">
+
+<option>Cristopher Martínez</option>
+<option>Joel Pérez</option>
+<option>Ana López</option>
+<option>Carlos Hernández</option>
+<option>María González</option>
+<option>José Martínez</option>
+<option>Fernanda López</option>
+<option>Daniel Pérez</option>
+<option>Sofía Ramírez</option>
+<option>Javier Torres</option>
+<option>Miguel Ruiz</option>
+<option>Valeria Castro</option>
+<option>Luis Mendoza</option>
+<option>Camila Ortega</option>
+<option>Andrea Flores</option>
+
+</select>
+
+<div id="calendario" class="calendario"></div>
+
+<div class="info">
+
+<h3>Indicaciones</h3>
+
+<p>🟢 Primer clic = Asistencia</p>
+<p>🔴 Segundo clic = Falta</p>
+<p>🟡 Tercer clic = Justificada</p>
+<p>⚪ Cuarto clic = Vacío</p>
+
+<a href="../index.html" class="btn">
+Volver al Dashboard
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+const diasMes = 30;
+
+function actualizarAlumno(nombreAlumno, datos){
+
+let alumnos =
+JSON.parse(localStorage.getItem("alumnos")) || [];
+
+let asistencias = 0;
+let faltas = 0;
+
+for(let dia in datos){
+
+if(datos[dia] === "A"){
+asistencias++;
+}
+
+if(datos[dia] === "F"){
+faltas++;
+}
+
+}
+
+alumnos.forEach(alumno=>{
+
+if(alumno.nombre === nombreAlumno){
+
+alumno.asistencias = asistencias;
+alumno.faltas = faltas;
+
+}
+
+});
+
+localStorage.setItem(
+"alumnos",
+JSON.stringify(alumnos)
+);
+
+}
+
+function cargarCalendario(){
+
+const alumno =
+document.getElementById("alumno").value;
+
+const calendario =
+document.getElementById("calendario");
+
+calendario.innerHTML = "";
+
+let datos =
+JSON.parse(localStorage.getItem(alumno))
+|| {};
+
+for(let i=1;i<=diasMes;i++){
+
+const dia =
+document.createElement("div");
+
+dia.className = "dia";
+
+dia.innerHTML =
+"<strong>Día " + i + "</strong>";
+
+if(datos[i] === "A"){
+dia.classList.add("asistencia");
+}
+
+if(datos[i] === "F"){
+dia.classList.add("falta");
+}
+
+if(datos[i] === "J"){
+dia.classList.add("justificada");
+}
+
+dia.onclick = function(){
+
+let estado =
+datos[i] || "";
+
+if(estado === ""){
+
+datos[i] = "A";
+
+}
+else if(estado === "A"){
+
+datos[i] = "F";
+
+}
+else if(estado === "F"){
+
+datos[i] = "J";
+
+}
+else{
+
+delete datos[i];
+
+}
+
+localStorage.setItem(
+alumno,
+JSON.stringify(datos)
+);
+
+actualizarAlumno(
+alumno,
+datos
+);
+
+cargarCalendario();
+
+};
+
+calendario.appendChild(dia);
+
+}
+
+}
+
+cargarCalendario();
+
+</script>
+
+</body>
+</html>

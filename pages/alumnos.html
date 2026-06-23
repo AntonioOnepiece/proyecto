@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Alumnos</title>
+
+<style>
+body{
+font-family:Segoe UI;
+background:#eef2f7;
+margin:0;
+}
+
+header{
+background:#1565c0;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+h2{color:#1565c0;}
+.info{margin:5px 0;font-size:14px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Portal de Alumnos</h1>
+</header>
+
+<div class="grid" id="lista"></div>
+
+<script>
+
+/* 🔥 FORZAR CARGA SEGURA */
+let alumnos = [];
+
+try{
+alumnos = JSON.parse(localStorage.getItem("alumnos"));
+}catch(e){
+alumnos = null;
+}
+
+/* SI NO HAY DATOS → CREAR LOS 15 */
+if(!alumnos || alumnos.length === 0){
+
+alumnos = [
+{matricula:"001",nombre:"Cristopher Martínez",correo:"sin registro",tutor:"sin registro",correoTutor:"sin registro",telefonoTutor:"sin registro",grado:"3°",grupo:"A",edad:16,direccion:"sin registro"},
+{matricula:"002",nombre:"Joel Pérez",correo:"sin registro",tutor:"sin registro"},
+{matricula:"003",nombre:"Ana López",correo:"sin registro",tutor:"sin registro"},
+{matricula:"004",nombre:"Carlos Hernández",correo:"sin registro",tutor:"sin registro"},
+{matricula:"005",nombre:"María González",correo:"sin registro",tutor:"sin registro"},
+{matricula:"006",nombre:"José Martínez",correo:"sin registro",tutor:"sin registro"},
+{matricula:"007",nombre:"Fernanda López",correo:"sin registro",tutor:"sin registro"},
+{matricula:"008",nombre:"Daniel Pérez",correo:"sin registro",tutor:"sin registro"},
+{matricula:"009",nombre:"Sofía Ramírez",correo:"sin registro",tutor:"sin registro"},
+{matricula:"010",nombre:"Javier Torres",correo:"sin registro",tutor:"sin registro"},
+{matricula:"011",nombre:"Miguel Ruiz",correo:"sin registro",tutor:"sin registro"},
+{matricula:"012",nombre:"Valeria Castro",correo:"sin registro",tutor:"sin registro"},
+{matricula:"013",nombre:"Luis Mendoza",correo:"sin registro",tutor:"sin registro"},
+{matricula:"014",nombre:"Camila Ortega",correo:"sin registro",tutor:"sin registro"},
+{matricula:"015",nombre:"Andrea Flores",correo:"sin registro",tutor:"sin registro"}
+];
+
+localStorage.setItem("alumnos", JSON.stringify(alumnos));
+}
+
+function mostrar(){
+
+let cont = document.getElementById("lista");
+cont.innerHTML = "";
+
+alumnos.forEach(a=>{
+
+cont.innerHTML += `
+<div class="card">
+<h2>${a.nombre}</h2>
+<p class="info"><b>Matrícula:</b> ${a.matricula}</p>
+<p class="info"><b>Correo:</b> ${a.correo}</p>
+<p class="info"><b>Tutor:</b> ${a.tutor}</p>
+<p class="info"><b>Grado:</b> ${a.grado || "3°"} - Grupo ${a.grupo || "A"}</p>
+<p class="info"><b>Edad:</b> ${a.edad || "N/A"}</p>
+<p class="info"><b>Dirección:</b> ${a.direccion || "N/A"}</p>
+</div>
+`;
+});
+
+}
+
+mostrar();
+
+</script>
+
+</body>
+</html>
